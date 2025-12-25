@@ -1,0 +1,34 @@
+.profile-card {
+    width: 300px;
+    min-height: 200px;
+    background: linear-gradient(to right, blue, purple);
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.avater {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin: 0 0 20px 0;
+}
+
+.profile-card p {
+    margin: 70;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #f0f0f0;
+}

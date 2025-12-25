@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Events Module - Следование за курсором</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="instructions">
+            <h1>Custom Events Module</h1>
+            <h2>Инструкции:</h2>
+            <p>1. Кликни где угодно - создастся событие "user-click"</p>
+            <p>2. Нажми любую клавишу - создастся событие "key-pressed"</p>
+            <p>3. Перетащи кубик в правую часть (Drop Zone)</p>
+            <p>4. <strong>НОВОЕ:</strong> Нажми F или кнопку ниже для режима следования!</p>
+            <p style="color: #FF9800; font-weight: bold;">В режиме следования кубик будет плавно следовать за курсором!</p>
+        </div>
+        
+        <div class="draggable" id="draggable-element">
+            <!-- Текст будет добавлен JavaScript -->
+        </div>
+        
+        <div class="dropzone-container">
+            <div class="dropzone-label">Drop Zone</div>
+            <div class="dropzone" id="dropzone">
+                Перетащи кубик сюда
+            </div>
+            <div class="stats">
+                <h3>Статистика</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">Кликов: <span class="stat-value" id="click-count">0</span></div>
+                    <div class="stat-item">Нажатий клавиш: <span class="stat-value" id="key-count">0</span></div>
+                    <div class="stat-item">Перетаскиваний: <span class="stat-value" id="drag-count">0</span></div>
+                    <div class="stat-item">Успешных сбросов: <span class="stat-value" id="drop-count">0</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="log" id="event-log">
+            <div class="log-entry">Лог событий:</div>
+        </div>
+        
+        <div class="event-demo">
+            <button id="simulate-click">Симулировать клик</button>
+            <button id="simulate-key">Симулировать клавишу</button>
+            <button id="clear-log">Очистить лог</button>
+            <button id="reset-position">Сбросить позицию</button>
+        </div>
+    </div>
+
+    <script src="js/events.js"></script>
+    <script src="js/drag-drop.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

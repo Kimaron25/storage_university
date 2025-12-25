@@ -1,0 +1,69 @@
+.new1 {
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 5px 0;
+    box-sizing: border-box;
+}
+
+.new2{
+    color:#000;
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 5px 0;
+    box-sizing: border-box;    
+}
+.new3{
+    color:#000; 
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 5px 0;
+    box-sizing: border-box;  
+}
+.new4{
+    color:#000000;
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 5px 0;
+    box-sizing: border-box;
+}
+.new5{
+    color:#000;
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 5px 0;
+    box-sizing: border-box;
+}
+
+
+.custom-marker {
+    list-style: none;
+    padding-left: 0;
+}
+
+.custom-marker li::before {
+    content: "+";
+    margin-right: 10px; 
+    color: #000;
+    font-weight: bold;
+}
+
+ul {
+    width: 600px; 
+    max-width: 80%; 
+    margin: 10px auto 20px; 
+    border: 2px solid black;
+    box-shadow: 5px 5px 10px rgb(0, 0, 0);
+    margin-top: 50px;    
+    margin-right: 800px;
+}
+
+.new1:hover,
+.new2:hover,
+.new3:hover,
+.new4:hover,
+.new5:hover {
+    color: #ffffff;
+    background: blue;
+}

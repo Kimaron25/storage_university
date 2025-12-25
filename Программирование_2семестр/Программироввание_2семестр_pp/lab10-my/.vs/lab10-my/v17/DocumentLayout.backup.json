@@ -1,0 +1,49 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u0410\u0440\u043E\u043D\\Desktop\\\u041F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0440\u043E\u0432\u0432\u0430\u043D\u0438\u0435_2\u0441\u0435\u043C\u0435\u0441\u0442\u0440_pp\\lab10-my\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{17116E5F-4E0C-4D06-B0F5-E240657611F7}|lab10\\lab10.vcxproj|C:\\Users\\\u0410\u0440\u043E\u043D\\Desktop\\\u041F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0440\u043E\u0432\u0432\u0430\u043D\u0438\u0435_2\u0441\u0435\u043C\u0435\u0441\u0442\u0440_pp\\lab10-my\\lab10\\lab10.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{17116E5F-4E0C-4D06-B0F5-E240657611F7}|lab10\\lab10.vcxproj|solutionrelative:lab10\\lab10.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "lab10.cpp",
+              "DocumentMoniker": "C:\\Users\\\u0410\u0440\u043E\u043D\\Desktop\\\u041F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0440\u043E\u0432\u0432\u0430\u043D\u0438\u0435_2\u0441\u0435\u043C\u0435\u0441\u0442\u0440_pp\\lab10-my\\lab10\\lab10.cpp",
+              "RelativeDocumentMoniker": "lab10\\lab10.cpp",
+              "ToolTip": "C:\\Users\\\u0410\u0440\u043E\u043D\\Desktop\\\u041F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0440\u043E\u0432\u0432\u0430\u043D\u0438\u0435_2\u0441\u0435\u043C\u0435\u0441\u0442\u0440_pp\\lab10-my\\lab10\\lab10.cpp",
+              "RelativeToolTip": "lab10\\lab10.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-04-28T16:14:07.243Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

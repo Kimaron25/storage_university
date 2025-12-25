@@ -1,0 +1,273 @@
+h1 {
+    color: rgb(0, 0, 0);
+    font-size: 50px;
+    font-weight: 1000;
+    margin: 150px;
+}
+h2{ font-weight: 700; }
+h3{ font-weight: 600; }
+
+h1,h2,h3 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
+ color: rgb(147, 111, 57);
+ font-size: 18px;
+ font-weight: 400;
+}
+
+body {
+ background-color: #ececec; 
+ font-family: 'Arial', sans-serif;
+}
+
+a:hover {
+ background: rgb(229, 255, 180);
+}
+
+header {
+ margin: 20px;
+ padding: 10px;
+}
+
+ul {
+ border: 2px solid black;
+ box-shadow: 5px 5px 10px rgb(0, 0, 0);
+}
+
+.button {
+    background-color: goldenrod;
+    color:white;
+    padding: 5px 9px;
+    border: none;
+    border-radius: 1px;
+}
+.button:hover{
+     background: rgb(170, 136, 0);
+}
+
+.additionaly{
+    color:rgb(21, 21, 21);
+    border: 2px solid black;
+}
+
+#footer{
+    background: #c6c6c6;
+    padding: 10px;
+    text-align: center;
+}
+
+a[data-category="feedback"]{
+    background-color: #842c2c;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+a[data-category="internal"]{
+    color:aquamarine;
+    border-left: 3px solid #2E8B57;
+    padding-left: 8px;
+}
+
+a[data-category="internal"]:hover{
+    background-color: #98FB98;
+}
+
+a[data-list="traits"]{
+    color: #8B4513;
+    font-size: 20px;
+    text-decoration: underline;
+}
+
+li:first-child{
+    font-weight: bold;
+    color: #53f599;
+}
+
+li:nth-child(odd){
+    background-color: #655dfd;
+    padding:2px 5px;
+}
+
+.quote::before{
+    content: "«";
+    color: #8B4513;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+* {
+    box-sizing: border-box; 
+}
+
+.about-block {
+    margin: 30px auto; 
+    max-width: 800px;
+}
+
+.profile-card{
+    padding: 30px 25px; 
+    
+    margin: 20px 0;
+    
+    border: 2px solid #8B4513;
+    border-radius: 15px;
+    border-top: 5px solid #DAA520;
+    
+    background: linear-gradient(135deg, #f9f9f9, #e6e6e6);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    
+    color: #333;
+    font-family: 'Arial', sans-serif;
+}
+.profile-card h3{
+    margin: 0 0 15px 0;
+    padding: 0;
+    color: #8B4513;
+    font-size: 24px;
+}
+
+.profile-card p{
+    margin: 0 0 20px 0; 
+    padding: 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+.skill-list{
+    padding: 15px 20px;
+    
+    margin: 15px 0 0 0;
+    
+    border: 1px dashed #DAA520;
+    border-radius: 8px;
+    
+    background-color: rgba(218, 165, 32, 0.1);
+    
+    list-style: none;   
+}
+
+.skill-list li{
+    padding: 8px 12px;
+    
+    margin: 5px 0;
+    
+    border: 1px solid transparent;
+    border-radius: 5px;
+    
+    background-color: rgb(253, 255, 216);
+    transition: all 0.3s ease;
+}
+
+.skill-list:hover{
+    border-color: #DAA520;
+    background-color: #ffea96;
+    transform: translateX(5px);
+}
+
+.box-sizing-demo{
+    width: 300px;
+    padding: 20px;
+    border: 5px solid #333;
+    margin: 20px;   
+    background-color: #f0f0f0;
+}
+.content-box{
+    box-sizing: content-box;    
+}
+
+.border-box {
+    box-sizing: border-box; 
+}
+
+.inline-block-link {
+    display: inline-block;
+    background: #ffe6cc;
+    padding: 5px 10px;
+    margin: 0 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+.demo-item {
+    display: block;
+    margin: 5px 0;
+    padding: 5px;
+    background: #f0f0f0;
+}
+
+/* Стили для переключателя темы */
+.theme-toggle-container {
+    position: fixed;
+    top: 70px;
+    right: 5px;
+    z-index: 1000;
+}
+
+#themeToggle {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#themeToggle:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Светлая тема (по умолчанию) */
+body {
+    background-color: white;
+    color: black;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Темная тема */
+body.dark {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+body.dark header {
+    background-color: #2d2d2d;
+    border-bottom: 1px solid #444;
+}
+
+body.dark footer {
+    background-color: #2d2d2d;
+    border-top: 1px solid #444;
+}
+
+body.dark .profile-card {
+    background-color: #333;
+    border: 1px solid #555;
+}
+
+body.dark .rating-section {
+    background-color: #333;
+}
+
+body.dark input, 
+body.dark button:not(#themeToggle) {
+    background-color: #444;
+    color: white;
+    border: 1px solid #666;
+}
+
+body.dark a {
+    color: #87ceeb;
+}
+
+body.dark a:hover {
+    color: #add8e6;
+}

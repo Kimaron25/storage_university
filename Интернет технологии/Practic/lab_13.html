@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula Calculator</title>
+    <link rel="stylesheet" href="./css_practic/style13.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Formula Calculator</h1>
+        
+        <div class="calculator">
+            <div class="input-group">
+                <label for="expression">Formula:</label>
+                <input type="text" id="expression" placeholder="x + y * z" value="x + y * z">
+            </div>
+            
+            <div class="input-group">
+                <label for="defaults">Default Values (JSON):</label>
+                <input type="text" id="defaults" placeholder='{"x": 2, "y": 3, "z": 4}' value='{"x": 2, "y": 3, "z": 4}'>
+            </div>
+            
+            <div class="input-group">
+                <label for="overrides">Override Values (JSON):</label>
+                <input type="text" id="overrides" placeholder='{"x": 10, "z": 2}' value='{"x": 10, "z": 2}'>
+            </div>
+            
+            <button id="calculateBtn">Calculate</button>
+            <button id="createCalcBtn">Create New Calculator</button>
+        </div>
+
+        <div class="results">
+            <h2>Results</h2>
+            <div id="calculationResult" class="result-card">
+                <div class="result-value">Result will appear here</div>
+            </div>
+            
+            <div class="calculator-info">
+                <h3>Calculator Information</h3>
+                <div id="expressionInfo"></div>
+                <div id="defaultsInfo"></div>
+            </div>
+
+            <div class="test-cases">
+                <h3>Test Cases</h3>
+                <div id="testResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/script13.js"></script>
+</body>
+</html>

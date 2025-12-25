@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies и IndexedDB</title>
+</head>
+<body>
+    <h1>Практическое задание: Cookies и IndexedDB</h1>
+    
+    <div>
+        <h2>Работа с Cookies</h2>
+        <button onclick="createCookie()">Создать cookie</button>
+        <button onclick="checkCookie()">Проверить cookie</button>
+        <button onclick="deleteCookie()">Удалить cookie</button>
+    </div>
+
+    <div>
+        <h2>Работа с IndexedDB</h2>
+        <button onclick="initDB()">Инициализировать базу данных</button>
+        <button onclick="readAllNotes()">Показать все заметки</button>
+    </div>
+
+    <script src="./js/cookie.js"></script>
+    <script src="./js/indexedDB.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+    "files.associations": {
+        "iomanip": "cpp",
+        "ios": "cpp",
+        "string": "cpp",
+        "xstring": "cpp",
+        "iostream": "cpp"
+    }
+}

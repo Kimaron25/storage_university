@@ -1,0 +1,9 @@
+﻿  ConsoleApplication1.cpp
+\ConsoleApplication1.cpp(1,1): error C1083: Не удается открыть файл источник: ConsoleApplication1.cpp: No such file or directory,
+  (компиляция исходного файла "/ConsoleApplication1.cpp")
+  
+  ex_2.cpp
+\ex_2.cpp(1,1): error C1083: Не удается открыть файл источник: ex_2.cpp: No such file or directory,
+  (компиляция исходного файла "/ex_2.cpp")
+  
+  Создание кода...

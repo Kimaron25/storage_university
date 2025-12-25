@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моя визитка</title>
+    <meta name="description" content="На данном сайте будет продемонстрировано, кто я и чем увлекаюсь">
+    <link rel="icon" href="/photo/photo.jpg">
+    <link rel="stylesheet" href="./css/style.css">
+    
+    <!-- Подключение Mocha и Chai для тестирования -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mocha/10.2.0/mocha.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mocha/10.2.0/mocha.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chai/4.3.7/chai.min.js"></script>
+</head>
+<body>
+    <header>    
+        <nav>
+            <div>
+                <a href="about.html" data-category="internal">О мне</a>
+                <a href="third.html" class="inline-block-link">Таблица</a>
+                <a href="feedback.html" data-category="feedback">Обратная связь</a>
+                <a href="additional.html" data-category="feedback">Дополнительно</a>
+            </div>
+            <h1>Визитка Арона</h1>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-block">
+            <h2>О себе</h2>
+            <div class="profile-card">
+                <h3>Арон</h3>
+                <p>Начинающий java-разработчик , читающий Герберта Шилдта</p>
+                <ul class="skill-list">
+                    <li>JAVA</li>
+                    <li>SWING</li>
+                    <li>AWT</li>
+                </ul>
+                
+                <div class="rating-section">
+                    <h3>Оценка моих навыков</h3>
+                    <div class="rating-controls">
+                        <label for="skillRating">Оцените мои навыки (1-10):</label>
+                        <input type="number" id="skillRating" min="1" max="10" value="7">
+                        <button onclick="checkSkillRating()">Получить оценку</button>
+                    </div>
+                    <div id="ratingResult" class="rating-result">
+                        Результат появится здесь
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <p>Данный проект представляет собой визитка</p>
+            <h2>Где уже успел поработать?</h2>
+            <article>
+                <h3>СММ - сфера оказания услуг по продвижению компании на рынке</h3>
+                <p>Данная сфера уже некоторое время присутсвует на рынке</p>
+            </article>
+
+            <div class="display-demo">
+                <span class="demo-item">Видимый элемент</span>
+                <span class="demo-item hidden">Скрытый элемент</span>
+                <span class="demo-item">Еще один видимый</span>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Мои интересы</h2>
+            <p>Главные черты характера:</p>
+            <ul>
+                <li>Дисциплинированный</li>
+                <li>Открытый</li>
+                <li>Добрый</li>
+                <li>Целеустремленный</li>
+            </ul>
+            <hr>
+            <p>Внешние признаки:</p>
+            <ol>
+                <li>Карие глаза</li>
+                <li>Темно-каштановые волосы</li>
+                <li>Высокий</li>
+            </ol>
+            <img src="/photo/photo.jpg" alt="Фото" width="200">
+        </section>
+        
+        <section>
+            <h2>Медиа</h2>
+            <video controls width="400">
+                <source src="video/IMG_1604.MP4" type="video/MP4">
+                Ваш браузер не поддерживает видео тег.
+            </video> 
+            <audio src="mp3/MOT_Avgust_eto_ty.mp3" controls></audio>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <p>2025 Моя визитка</p>
+        <p>+7-923-113-65-59</p>
+        <q class="quote">Начинай с того , что у тебя есть и всего достигнешь</q>
+        <q class="quote">Все мы родились равными , дальше люди сами определяют кем быть и чем заниматься</q>
+    </footer>
+    
+    <!-- Контейнер для тестов Mocha -->
+    <div id="mocha"></div>
+    
+    <script src="./js/theme.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="./js/tests.js"></script>
+</body>
+</html>
