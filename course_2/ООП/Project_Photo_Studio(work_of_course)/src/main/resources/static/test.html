@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Простой тест</title>
+</head>
+<body>
+<h1>Простой тест API</h1>
+
+<div>
+    <input id="name" placeholder="Название"><br>
+    <input id="location" placeholder="Местоположение"><br>
+    <input id="price" type="number" placeholder="Цена"><br>
+    <button onclick="testAdd()">Тест добавления</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+    // Базовый URL API
+    const API_BASE = 'http://localhost:8080';
+
+    async function testAdd() {
+        const zone = {
+            name: document.getElementById('name').value,
+            description: "Тестовое описание",
+            location: document.getElementById('location').value,
+            pricePerHour: parseFloat(document.getElementById('price').value)
+        };
+
+        console.log("Отправляем:", zone);
+
+        try {
+            // ИСПРАВЛЕНО: Добавлен полный URL
+            const response = await fetch(`${API_BASE}/api/zones`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(zone)
+            });
+
+            console.log("Статус ответа:", response.status);
+            console.log("Ответ:", response);
+
+            // Проверяем статус ответа
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`HTTP ${response.status}: ${errorText}`);
+            }
+
+            const result = await response.json();
+            document.getElementById('result').innerHTML =
+                `<p style="color: green;">Успешно! ID: ${result.id}</p>`;
+            
+            // Обновляем список зонов после добавления
+            loadZones();
+        } catch (error) {
+            console.error("Ошибка:", error);
+            document.getElementById('result').innerHTML =
+                `<p style="color: red;">Ошибка: ${error.message}</p>`;
+        }
+    }
+
+    // Функция для загрузки и отображения зон
+    async function loadZones() {
+        try {
+            const response = await fetch(`${API_BASE}/api/zones`);
+            const zones = await response.json();
+            console.log("Текущие зоны:", zones);
+            
+            // Можно отобразить зоны на странице
+            displayZones(zones);
+        } catch (error) {
+            console.error("Ошибка загрузки зон:", error);
+        }
+    }
+
+    // Функция для отображения зон
+    function displayZones(zones) {
+        const resultDiv = document.getElementById('result');
+        if (zones.length > 0) {
+            let html = '<h3>Список фотозон:</h3><ul>';
+            zones.forEach(zone => {
+                html += `<li>${zone.name} (${zone.location}) - ${zone.pricePerHour} руб/час</li>`;
+            });
+            html += '</ul>';
+            resultDiv.innerHTML += html;
+        }
+    }
+
+    // Загружаем зоны при загрузке страницы
+    document.addEventListener('DOMContentLoaded', loadZones);
+</script>
+</body>
+</html>

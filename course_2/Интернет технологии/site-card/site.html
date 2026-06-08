@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Dynasty</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #fff; color: #000; }
+    .accent { color: #d9ff00; }
+    .accent-bg { background-color: #d9ff00; }
+    .transition-smooth { transition: all 0.3s ease; }
+    .hover-scale:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <!-- Header -->
+  <header class="flex justify-between items-center py-6 px-10 border-b border-gray-200">
+    <div class="text-2xl font-bold transition-smooth hover-scale cursor-pointer">Digital<span class="accent">Dynasty</span></div>
+    <nav class="hidden md:flex gap-8 text-sm">
+      <a href="#" class="hover:underline transition-smooth">Главная</a>
+      <a href="#" class="hover:underline transition-smooth">Миссия компании</a>
+      <a href="#" class="hover:underline transition-smooth">Услуги</a>
+      <a href="#" class="hover:underline transition-smooth">Проекты</a>
+      <a href="#" class="hover:underline transition-smooth">Вопросы</a>
+      <a href="#" class="accent-bg text-black py-2 px-4 rounded-full hover-scale transition-smooth">Позвонить</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="grid md:grid-cols-2 gap-6 px-10 py-16 items-center">
+    <div class="animate-fadeIn">
+      <h1 class="text-4xl font-bold mb-6 leading-snug">Мы — эксперты в области продвижения бизнеса в Интернете</h1>
+      <p class="text-gray-600 mb-4">100+ владельцев бизнеса обратились к нам за помощью</p>
+      <div class="flex gap-4">
+        <button class="accent-bg text-black py-2 px-6 rounded-full font-semibold hover-scale transition-smooth">Оставить заявку</button>
+        <button class="border border-gray-400 py-2 px-6 rounded-full hover:bg-gray-100 transition-smooth">Ввести e-mail</button>
+      </div>
+    </div>
+    <div class="animate-fadeIn delay-200">
+      <img src="https://via.placeholder.com/500x300" alt="Digital Dynasty" class="rounded-2xl shadow-lg hover-scale transition-smooth" />
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="text-center py-16 bg-gray-50 animate-fadeInUp">
+    <h2 class="text-2xl font-semibold mb-4">Получить результат возможно уже сегодня!</h2>
+    <p class="text-gray-600 mb-6">Наши эксперты готовы разработать стратегии, которые приведут к результатам и выведут ваш бизнес на новый уровень.</p>
+    <button class="accent-bg text-black py-3 px-8 rounded-full font-semibold hover-scale transition-smooth">Заказать консультацию</button>
+  </section>
+
+  <!-- Tabs Section -->
+  <section class="flex justify-center gap-4 py-10 animate-fadeIn">
+    <button class="accent-bg py-3 px-6 rounded-full font-semibold hover-scale transition-smooth">МЫ</button>
+    <button class="py-3 px-6 rounded-full border border-gray-300 hover:bg-gray-100 transition-smooth">ПРОФЕССИОНАЛЫ</button>
+    <button class="bg-black text-white py-3 px-6 rounded-full hover:bg-gray-800 transition-smooth">ВЕДУЩИЕ</button>
+    <button class="py-3 px-6 rounded-full border border-gray-300 hover:bg-gray-100 transition-smooth">К РЕЗУЛЬТАТУ</button>
+  </section>
+
+  <!-- Services -->
+  <section class="px-10 py-16">
+    <h2 class="text-3xl font-bold mb-10 text-center">Наши услуги</h2>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="p-6 rounded-2xl shadow-md bg-black text-white hover:bg-gray-900 hover-scale transition-smooth">
+        <h3 class="text-xl font-semibold mb-2">SEO</h3>
+        <p class="text-gray-300 mb-4">Оптимизация контента и повышение видимости вашего бизнеса.</p>
+        <button class="accent-bg text-black py-2 px-4 rounded-full hover-scale transition-smooth">Оставить заявку</button>
+      </div>
+      <div class="p-6 rounded-2xl shadow-md bg-yellow-100 hover:bg-yellow-200 hover-scale transition-smooth">
+        <h3 class="text-xl font-semibold mb-2">SMM</h3>
+        <p class="mb-4">Продвижение бренда в социальных сетях и повышение вовлеченности аудитории.</p>
+        <button class="accent-bg text-black py-2 px-4 rounded-full hover-scale transition-smooth">Оставить заявку</button>
+      </div>
+      <div class="p-6 rounded-2xl shadow-md bg-gray-50 hover:bg-gray-100 hover-scale transition-smooth">
+        <h3 class="text-xl font-semibold mb-2">Контент-маркетинг</h3>
+        <p class="mb-4">Создание контента, который привлекает, удерживает и конвертирует клиентов.</p>
+        <button class="accent-bg text-black py-2 px-4 rounded-full hover-scale transition-smooth">Оставить заявку</button>
+      </div>
+      <div class="p-6 rounded-2xl shadow-md bg-yellow-200 hover:bg-yellow-300 hover-scale transition-smooth">
+        <h3 class="text-xl font-semibold mb-2">Контекстная реклама</h3>
+        <p class="mb-4">Настройка рекламных кампаний для привлечения целевых клиентов.</p>
+        <button class="accent-bg text-black py-2 px-4 rounded-full hover-scale transition-smooth">Оставить заявку</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="px-10 py-16 bg-gray-50 animate-fadeInUp">
+    <h2 class="text-3xl font-bold mb-10 text-center">Мероприятия для бизнесменов на 2024</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-gray-300 bg-gray-100">
+            <th class="py-3 px-4">Мероприятие</th>
+            <th class="py-3 px-4">Описание</th>
+            <th class="py-3 px-4">Дата</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-gray-200 hover:bg-gray-100 transition-smooth">
+            <td class="py-3 px-4">Цифровой рост</td>
+            <td class="py-3 px-4">Обзор новейших стратегий цифрового продвижения.</td>
+            <td class="py-3 px-4">12/03/24</td>
+          </tr>
+          <tr class="border-b border-gray-200 hover:bg-gray-100 transition-smooth">
+            <td class="py-3 px-4">Выставка успеха</td>
+            <td class="py-3 px-4">Конференция, посвященная инновациям в бизнесе.</td>
+            <td class="py-3 px-4">29/05/24</td>
+          </tr>
+          <tr class="border-b border-gray-200 hover:bg-gray-100 transition-smooth">
+            <td class="py-3 px-4">Мастер-класс “Бизнес”</td>
+            <td class="py-3 px-4">Курс для предпринимателей и маркетологов.</td>
+            <td class="py-3 px-4">06/06/24</td>
+          </tr>
+          <tr class="hover:bg-gray-100 transition-smooth">
+            <td class="py-3 px-4">Форум инноваторов</td>
+            <td class="py-3 px-4">Обсуждение будущего цифровых технологий.</td>
+            <td class="py-3 px-4">18/08/24</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 px-10 border-t border-gray-300 text-center animate-fadeIn">
+    <p class="mb-4">Подпишись на нас, чтобы узнать больше о том, как мы можем помочь вашему бизнесу</p>
+    <form class="flex justify-center gap-2 mb-6">
+      <input type="email" placeholder="Ввести e-mail" class="border border-gray-400 py-2 px-4 rounded-full w-64 focus:ring-2 focus:ring-yellow-300 transition-smooth" />
+      <button class="accent-bg text-black py-2 px-6 rounded-full font-semibold hover-scale transition-smooth">Подписаться</button>
+    </form>
+    <div class="flex justify-center gap-6 text-sm">
+      <a href="#" class="hover:underline transition-smooth">Telegram</a>
+      <a href="#" class="hover:underline transition-smooth">ВКонтакте</a>
+      <a href="#" class="hover:underline transition-smooth">Instagram</a>
+    </div>
+    <p class="text-gray-500 mt-6">©2024 DigitalDynasty. Все права защищены.</p>
+  </footer>
+
+  <!-- Animations -->
+  <style>
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeIn { animation: fadeIn 0.8s ease forwards; }
+    .animate-fadeInUp { animation: fadeIn 1s ease forwards; }
+  </style>
+</body>
+</html>

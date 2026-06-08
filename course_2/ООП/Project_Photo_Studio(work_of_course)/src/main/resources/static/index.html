@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотостудия - Бронирование фотозон</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/index_style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="./Photo/logo.png" alt="Moment Studio Logo" class="logo-img">
+                <!-- <span>Moment Studio</span> -->
+            </div>
+            <div class="nav-links">
+                <!-- <a href="#" class="nav-link active">
+                    <i class="fas fa-home"></i> Главная
+                </a> -->
+                <a href="About_me/html/head.html" class="nav-link">
+                    <i class="fas fa-info-circle"></i> О нас
+                </a>
+                <!-- <a href="#" class="nav-link">
+                    <i class="fas fa-images"></i> Фотозоны
+                </a> -->
+                <!-- <a href="#" class="nav-link">
+                    <i class="fas fa-star"></i> Услуги
+                </a> -->
+                <!-- <a href="#" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i> Бронирование
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-phone-alt"></i> Контакты -->
+                </a>
+            </div>
+            
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    <header>
+        <div class="container">
+            <h1>PhotoStudio</h1>
+        </div>
+        <!-- <div class="container">
+            <h1>PhotoStudio</h1>
+        </div> -->
+    </header>
+
+    <main class="container">
+        <div id="zones-container" class="zones-grid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка фотозон...
+            </div>
+        </div>
+
+        <div id="bookingModal" class="modal">
+            <div class="modal-content">
+                <h2><i class="fas fa-calendar-check"></i> Бронирование фотозоны</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="zoneName">Фотозона:</label>
+                        <input type="text" id="zoneName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientName">Ваше имя:</label>
+                        <input type="text" id="clientName" required placeholder="Введите ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPhone">Номер телефона:</label>
+                        <input type="tel" id="clientPhone" required placeholder="+7 (999) 999-99-99">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingDate">Дата бронирования:</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingTime">Время:</label>
+                        <select id="bookingTime" required>
+                            <option value="">Выберите время</option>
+                            <option value="10:00">10:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="20:00">20:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Продолжительность (часов):</label>
+                        <select id="duration" required>
+                            <option value="1">1 час</option>
+                            <option value="2">2 часа</option>
+                            <option value="3">3 часа</option>
+                            <option value="4">4 часа</option>
+                        </select>
+                    </div>
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn-primary">Забронировать</button>
+                        <button type="button" id="cancelBtn" class="btn-secondary">Отмена</button>
+                    </div>
+                </form>
+                <div id="bookingSuccess" class="booking-success">
+                    <i class="fas fa-check-circle"></i> Бронирование успешно создано! Мы свяжемся с вами для подтверждения.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Фотостудия "Moment" © 2024 | Телефон: +7 (999) 123-45-67 | Email: info@moment-studio.ru</p>
+            <p>г. Москва, ул. Фотосъемочная, д. 15</p>
+        </div>
+    </footer>
+
+    <script>
+        // Базовый URL API
+        const API_BASE = 'http://localhost:8080';
+        let currentZoneId = null;
+        let zones = [];
+
+        // Загрузка фотозон
+        async function loadZones() {
+            try {
+                const response = await fetch(`${API_BASE}/api/zones`);
+                zones = await response.json();
+                displayZones(zones);
+            } catch (error) {
+                console.error('Ошибка загрузки фотозон:', error);
+                document.getElementById('zones-container').innerHTML = 
+                    '<div class="loading" style="color: #e53e3e;">Ошибка загрузки фотозон. Пожалуйста, попробуйте позже.</div>';
+            }
+        }
+
+        // Список фоновых изображений для разных фотозон
+        const backgroundImages = [
+            "Photo/Зал Контент.jpeg", // Розовый/цветочный
+            "Photo/Зал4.jpeg", // Неоновый
+            "Photo/Зал2.jpeg", // Лофт/индустриальный
+            "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80", // Природный/сад
+            "https://images.unsplash.com/photo-1501163268664-3f7e6e7c6b6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80", // Ретро/винтаж
+            "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80", // Минимализм
+            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80", // Современный
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"  // Классический
+        ];
+
+        // Отображение фотозон как отдельных секций с фонами
+        function displayZones(zones) {
+            const container = document.getElementById('zones-container');
+            
+            if (zones.length === 0) {
+                container.innerHTML = '<div class="loading">Нет доступных фотозон</div>';
+                return;
+            }
+
+            container.innerHTML = zones.map((zone, index) => {
+                // Используем изображение из массива по индексу
+                const bgIndex = index % backgroundImages.length;
+                const backgroundImage = backgroundImages[bgIndex];
+                
+                return `
+                    <!-- Секция фотозоны с уникальным фоном -->
+                    <section class="zone-section" 
+                        style="background-image: url('${backgroundImage}')"
+                        data-zone-id="${zone.id}">
+                        
+                        <div class="zone-section-content">
+                            <div class="zone-info">
+                                <h2 class="zone-title-large">${zone.name}</h2>
+                                <div class="zone-price-large">${zone.pricePerHour} ₽/час</div>
+                                <p class="zone-description-large">${zone.description}</p>
+                                <p class="zone-location-large">
+                                    <i class="fas fa-map-marker-alt"></i> ${zone.location}
+                                </p>
+                                <button class="book-btn-large" onclick="openBookingModal(${zone.id})">
+                                    <i class="fas fa-calendar-plus"></i> Забронировать фотозону
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        // Остальной JavaScript остается как был (openBookingModal, submitBooking и т.д.)
+
+        // Открытие модального окна бронирования
+        function openBookingModal(zoneId) {
+            const zone = zones.find(z => z.id === zoneId);
+            if (!zone) return;
+
+            currentZoneId = zoneId;
+            
+            // Заполняем данные фотозоны
+            document.getElementById('zoneName').value = zone.name;
+            
+            // Устанавливаем минимальную дату (сегодня)
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+            
+            // Показываем модальное окно
+            document.getElementById('bookingModal').style.display = 'flex';
+            document.getElementById('bookingSuccess').style.display = 'none';
+        }
+
+        // Функция для форматирования времени для API
+        function formatTimeForAPI(timeStr) {
+            // Если время уже имеет секунды (HH:mm:ss), оставляем как есть
+            if (timeStr && timeStr.match(/^\d{2}:\d{2}:\d{2}$/)) {
+                return timeStr;
+            }
+            // Если время без секунд (HH:mm), добавляем секунды
+            if (timeStr && timeStr.match(/^\d{2}:\d{2}$/)) {
+                return timeStr + ":00";
+            }
+            return timeStr;
+        }
+
+        // Загрузка фотозон
+        async function loadZones() {
+            try {
+                const response = await fetch(`${API_BASE}/api/zones`);
+                zones = await response.json();
+                displayZones(zones);
+            } catch (error) {
+                console.error('Ошибка загрузки фотозон:', error);
+                document.getElementById('zones-container').innerHTML = 
+                    '<div class="loading" style="color: #e53e3e;">Ошибка загрузки фотозон. Пожалуйста, попробуйте позже.</div>';
+            }
+        }
+
+        // Отображение фотозон как отдельных секций с фонами
+        function displayZones(zones) {
+            const container = document.getElementById('zones-container');
+            
+            if (zones.length === 0) {
+                container.innerHTML = '<div class="loading">Нет доступных фотозон</div>';
+                return;
+            }
+
+            container.innerHTML = zones.map((zone, index) => {
+                // Используем изображение из массива по индексу
+                const bgIndex = index % backgroundImages.length;
+                const backgroundImage = backgroundImages[bgIndex];
+                
+                return `
+                    <!-- Секция фотозоны с уникальным фоном -->
+                    <section class="zone-section" 
+                        style="background-image: url('${backgroundImage}')"
+                        data-zone-id="${zone.id}">
+                        
+                        <div class="zone-section-content">
+                            <div class="zone-info">
+                                <h2 class="zone-title-large">${zone.name}</h2>
+                                <div class="zone-price-large">${zone.pricePerHour} ₽/час</div>
+                                <p class="zone-description-large">${zone.description}</p>
+                                <p class="zone-location-large">
+                                    <i class="fas fa-map-marker-alt"></i> ${zone.location}
+                                </p>
+                                <button class="book-btn-large" onclick="openBookingModal(${zone.id})">
+                                    <i class="fas fa-calendar-plus"></i> Забронировать фотозону
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        // Открытие модального окна бронирования
+        function openBookingModal(zoneId) {
+            const zone = zones.find(z => z.id === zoneId);
+            if (!zone) return;
+
+            currentZoneId = zoneId;
+            
+            // Заполняем данные фотозоны
+            document.getElementById('zoneName').value = zone.name;
+            
+            // Устанавливаем минимальную дату (сегодня)
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+            
+            // Устанавливаем завтрашнюю дату по умолчанию
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('bookingDate').value = tomorrow.toISOString().split('T')[0];
+            
+            // Показываем модальное окно
+            document.getElementById('bookingModal').style.display = 'flex';
+            document.getElementById('bookingSuccess').style.display = 'none';
+        }
+
+        // Закрытие модального окна
+        function closeBookingModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Отправка формы бронирования
+        async function submitBooking(e) {
+            e.preventDefault();
+            
+            // Собираем данные формы
+            const formData = {
+                zoneId: currentZoneId,
+                clientName: document.getElementById('clientName').value,
+                clientPhone: document.getElementById('clientPhone').value,
+                bookingDate: document.getElementById('bookingDate').value,
+                bookingTime: document.getElementById('bookingTime').value, // Отправляем как есть
+                duration: parseInt(document.getElementById('duration').value)
+            };
+
+            console.log('Отправка данных:', JSON.stringify(formData));
+
+            try {
+                const response = await fetch(`${API_BASE}/api/bookings`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                console.log('Статус ответа:', response.status);
+                
+                const responseText = await response.text();
+                console.log('Текст ответа:', responseText);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${responseText}`);
+                }
+                
+                const result = JSON.parse(responseText);
+                console.log('Результат:', result);
+                
+                if (result.error) {
+                    throw new Error(result.message);
+                }
+                
+                // Показываем сообщение об успехе
+                document.getElementById('bookingSuccess').style.display = 'block';
+                
+                // Через 3 секунды закрываем модальное окно
+                setTimeout(() => {
+                    closeBookingModal();
+                    alert(`Бронирование создано!\n\n${formData.clientName}, вы забронировали фотозону на ${formData.bookingDate} в ${formData.bookingTime} на ${formData.duration} час(а).\n\nСтоимость: ${calculatePrice(formData)} ₽`);
+                }, 3000);
+                
+            } catch (error) {
+                console.error('Ошибка бронирования:', error);
+                alert('Ошибка при бронировании: ' + error.message);
+            }
+        }
+
+        // Расчет стоимости
+        function calculatePrice(booking) {
+            const zone = zones.find(z => z.id === booking.zoneId);
+            if (!zone) return 0;
+            
+            return zone.pricePerHour * booking.duration;
+        }
+
+        // Мобильное меню
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                navToggle.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Закрыть меню при клике на ссылку
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            loadZones();
+            
+            // Настройка обработчиков событий
+            document.getElementById('bookingForm').addEventListener('submit', submitBooking);
+            document.getElementById('cancelBtn').addEventListener('click', closeBookingModal);
+            
+            // Закрытие модального окна при клике вне его
+            document.getElementById('bookingModal').addEventListener('click', (e) => {
+                if (e.target.id === 'bookingModal') {
+                    closeBookingModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
